@@ -37,23 +37,57 @@ export function lamp(ctx, x, y, t) {
   px(ctx, p.x - 2, p.y - 53, 4, 3, '#2d3440')
 }
 
+const FW = 33
+const FH = 22
+const SIMBOLOS = new Set(['13,7', '13,8', '14,8', '18,7', '19,7', '18,8', '19,8', '13,12', '14,12', '13,13', '14,13', '19,12', '18,13', '19,13', '20,13'])
+
+const WENUFOYE = (() => {
+  const cols = []
+  for (let x = 0; x < FW; x++) {
+    const col = []
+    for (let y = 0; y < FH; y++) {
+      let c
+      if (y < 3 || y >= FH - 3) {
+        const yy = y < 3 ? y : y - (FH - 3)
+        const m = x % 4
+        c = (yy === 1 && m !== 0) || (yy !== 1 && m === 2) ? '#ffffff' : '#111111'
+      } else if (y < 8) c = '#5f98d1'
+      else if (y < 14) c = '#008000'
+      else c = '#c90000'
+      const d = Math.hypot(x + 0.5 - 16.5, y + 0.5 - 10.5)
+      if (d <= 5.4) {
+        c = d > 4.5 || x === 16 || y === 10 || SIMBOLOS.has(`${x},${y}`) ? '#b22222' : '#ffd700'
+      }
+      col.push(c)
+    }
+    cols.push(col)
+  }
+  const dark = cols.map((col) => col.map((c) => shade(c, -0.18)))
+  return { cols, dark }
+})()
+
 export function flag(ctx, x, y, t) {
   const p = proj(x + 0.5, y + 0.5)
   ellipse(ctx, p.x, p.y, 5, 2, 'rgba(0,0,0,0.2)')
   px(ctx, p.x - 3, p.y - 4, 6, 4, '#9aa3ad')
-  px(ctx, p.x - 1, p.y - 70, 2, 68, '#dfe4ea')
-  px(ctx, p.x, p.y - 70, 1, 68, '#aab3bd')
-  px(ctx, p.x - 2, p.y - 73, 4, 3, '#f2c14e')
+  px(ctx, p.x - 1, p.y - 80, 2, 78, '#dfe4ea')
+  px(ctx, p.x, p.y - 80, 1, 78, '#aab3bd')
+  px(ctx, p.x - 2, p.y - 83, 4, 3, '#f2c14e')
   const fx = p.x + 1
-  const fy = p.y - 69
-  for (let c = 0; c < 22; c++) {
-    const off = Math.round(Math.sin(t * 4 - c * 0.42) * 1.6 * (c / 21))
-    const top = c < 8 ? '#0039a6' : '#ffffff'
-    px(ctx, fx + c, fy + off, 1, 7, top)
-    px(ctx, fx + c, fy + 7 + off, 1, 7, '#d52b1e')
-    if (c === 3 || c === 4) px(ctx, fx + c, fy + 2 + off, 1, 3, '#ffffff')
-    if (c === 2 || c === 5) px(ctx, fx + c, fy + 3 + off, 1, 1, '#ffffff')
-  }
+  const fy = p.y - 79
+  WENUFOYE.cols.forEach((base, c) => {
+    const ph = t * 4 - c * 0.34
+    const amp = 1.8 * (c / (FW - 1))
+    const off = Math.round(Math.sin(ph) * amp)
+    const col = Math.cos(ph) * amp > 0.6 ? WENUFOYE.dark[c] : base
+    let start = 0
+    for (let r = 1; r <= FH; r++) {
+      if (r === FH || col[r] !== col[start]) {
+        px(ctx, fx + c, fy + start + off, 1, r - start, col[start])
+        start = r
+      }
+    }
+  })
 }
 
 export function flowerBed(ctx, x0, y0, x1, y1, t) {

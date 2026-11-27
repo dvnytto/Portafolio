@@ -96,7 +96,7 @@ export const plaza = {
         o.sign = r.sign
       },
     },
-    { id: 'bandera', nombre: 'Bandera de Chile', desc: 'Flamea todo el año en la plaza del colegio.', foot: { x0: 9, y0: 1, x1: 10, y1: 2 }, h: 76, draw: (ctx, t) => flag(ctx, 9, 1, t) },
+    { id: 'bandera', nombre: 'Wenufoye', desc: 'Bandera mapuche, creada en 1992. Flamea todo el año en la plaza del colegio.', foot: { x0: 9, y0: 1, x1: 10, y1: 2 }, h: 86, draw: (ctx, t) => flag(ctx, 9, 1, t) },
     { id: 'copihues', nombre: 'Copihues', desc: 'La flor nacional de Chile, cuidada por el club de jardinería.', foot: { x0: 8, y0: 0, x1: 12, y1: 1 }, h: 14, draw: (ctx, t) => flowerBed(ctx, 8, 0, 12, 1, t) },
     { id: 'peumo1', nombre: 'Peumo', desc: 'Árbol nativo de la zona central de Chile.', foot: { x0: 11, y0: 3, x1: 12, y1: 4 }, h: 46, draw: (ctx, t) => tree(ctx, 11, 3, t) },
     { id: 'quillay', nombre: 'Quillay', desc: 'Árbol nativo. Su corteza se usaba como jabón.', foot: { x0: 0, y0: 7, x1: 1, y1: 8 }, h: 46, draw: (ctx, t) => tree(ctx, 0, 7, t, '#4a9a3c') },
