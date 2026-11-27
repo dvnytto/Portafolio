@@ -61,7 +61,8 @@ export default function GameClient({ tengo, setTengo, apiRef }) {
       const n = vs.length % 5
       const angosto = cw < 560
       const w = angosto ? cw - 16 : ancho
-      const x = angosto ? 8 : Math.max(8, cw - w - 24 - n * 26)
+      const izq = id === 'bienvenida' || id === 'navegador'
+      const x = angosto ? 8 : izq ? 16 + n * 26 : Math.max(8, cw - w - 24 - n * 26)
       const y = 14 + n * 26
       return [...vs, { id, tipo, titulo, x, y, z: zTop.current, ancho: w }]
     })
@@ -114,6 +115,7 @@ export default function GameClient({ tengo, setTengo, apiRef }) {
     setTimeout(() => {
       game.current.load(to, escenaRef.current !== to)
       game.current.paused = false
+      setBurbujas([])
       setEscena(to)
       setCargando(null)
     }, 1100)
@@ -175,7 +177,8 @@ export default function GameClient({ tengo, setTengo, apiRef }) {
     setTexto('')
     game.current.playerSay(t)
     const n = normal(t)
-    const r = respuestas.find((x) => x.claves.some((k) => n.includes(normal(k))))
+    const hits = respuestas.filter((x) => x.claves.some((k) => n.includes(normal(k))))
+    const r = hits.find((x) => x.ficha) || hits[0]
     const g = game.current
     const quien = escenaRef.current === 'sala' ? g.npcs.find((x) => x.id === 'profe') : g.npcs[Math.floor(Math.random() * g.npcs.length)]
     if (!quien) return

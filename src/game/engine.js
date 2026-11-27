@@ -91,6 +91,7 @@ export class Game {
   }
 
   destroy() {
+    this.dead = true
     cancelAnimationFrame(this.raf)
   }
 
@@ -285,6 +286,7 @@ export class Game {
   }
 
   say(a, text) {
+    if (this.dead || this.paused) return
     if (this.scene && !this.npcs.includes(a) && a !== this.player) return
     const p = this.avatarScreen(a)
     this.cb.onSay?.({ id: a.id, nombre: a.nombre, text, x: (p.x + this.cam.x) * this.scale, npc: a.npc })
@@ -557,7 +559,7 @@ export class Game {
     if (sc.id === 'plaza') {
       for (const d of sc.doors) {
         const p = proj(d.x + 0.5, d.y + 0.5)
-        this.arrow(ctx, p.x, p.y - 52 + Math.round(Math.sin(t * 4) * 2))
+        this.arrow(ctx, p.x, p.y - 38 + Math.round(Math.sin(t * 4) * 2))
       }
     }
 

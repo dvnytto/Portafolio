@@ -32,7 +32,7 @@ export default function App() {
           <span className="nube n1" />
           <span className="nube n2" />
           <span className="nube n3" />
-          <svg className="cordillera" viewBox="0 0 400 40" preserveAspectRatio="none" shape-rendering="crispEdges">
+          <svg className="cordillera" viewBox="0 0 400 40" preserveAspectRatio="none" shapeRendering="crispEdges">
             <path d="M0 40V26h12v-4h10v-6h8v-8h6v-4h6v6h8v6h10v-4h8v-8h6v-6h8v6h6v8h10v6h12v-6h10v-10h8v-4h6v6h6v10h10v4h14v-6h8v-6h10v-6h6v8h8v8h12v4h10v-8h8v-10h8v8h6v6h10v6h12v-4h8v-8h10v8h8v10h14v4h12v-6h10v-8h8v6h8v8h10v4h10V40z" fill="#6a80ab" />
             <path d="M58 8h6v-4h6v6h-4v2h-8zM146 12h8v-4h6v6h-6v2h-8zM226 14h10v-6h6v8h-8v2h-8zM318 12h10v-8h8v8h-6v2h-12z" fill="#f3f7ff" />
           </svg>
