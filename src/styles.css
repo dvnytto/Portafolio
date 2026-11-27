@@ -952,6 +952,11 @@ button.slot:hover {
     padding-bottom: 6px;
   }
 
+  .n2,
+  .n3 {
+    display: none;
+  }
+
   .pestanas {
     flex-wrap: wrap;
   }
