@@ -91,6 +91,82 @@ function diario(ctx) {
   }
 }
 
+const RETRATO_PAL = {
+  b: '#b98d55',
+  h: '#2b2622',
+  g: '#8a857c',
+  s: '#e2b48c',
+  S: '#c4916a',
+  k: '#141014',
+  e: '#3a2a20',
+  m: '#2a2320',
+  w: '#f4f0e6',
+  t: '#5a2a2a',
+  d: '#2b3140',
+  D: '#1d212c',
+  u: '#0039a6',
+  W: '#ffffff',
+  r: '#d52b1e',
+}
+
+const RETRATO = (() => {
+  const rows = [
+    'bbbbbbbbbbbbbbbbbbbb',
+    'bbbbbbhhhhhhhhbbbbbb',
+    'bbbbbhhhhhhhhhhbbbbb',
+    'bbbbghhhhhhhhhhgbbbb',
+    'bbbbgsshhhhhhssgbbbb',
+    'bbbbgssssssssssgbbbb',
+    'bbbbskkkksskkkksbbbb',
+    'bbbbSksekkkkeskSbbbb',
+    'bbbbskkkkSSkkkksbbbb',
+    'bbbbsssssSSsssssbbbb',
+    'bbbbsssmmmmmmsssbbbb',
+    'bbbbSssmmmmmmssSbbbb',
+    'bbbbbSssssssssSbbbbb',
+    'bbbbbbSssssssSbbbbbb',
+    'bbbbbbdwwttwwdbbbbbb',
+    'bbbbddddwttwddddbbbb',
+  ].map((r) => r.split(''))
+  for (let j = 16; j < 28; j++) {
+    const row = (j < 18 ? 'bb' + 'd'.repeat(16) + 'bb' : 'b' + 'd'.repeat(18) + 'b').split('')
+    if (j < 22) {
+      row[7] = 'D'
+      row[12] = 'D'
+    }
+    if (j < 19) {
+      row[8] = 'w'
+      row[11] = 'w'
+    }
+    if (j < 20) {
+      row[9] = 't'
+      row[10] = 't'
+    }
+    const c = 4 + (j - 16)
+    row[c] = 'u'
+    row[c + 1] = 'W'
+    row[c + 2] = 'r'
+    rows.push(row)
+  }
+  return rows
+})()
+
+function retrato(ctx) {
+  const u0 = 4
+  const v0 = 36
+  faceRect(ctx, LW, u0, u0 + 24, v0, v0 + 32, '#8a6418')
+  faceRect(ctx, LW, u0 + 1, u0 + 23, v0 + 1, v0 + 31, '#d9ab3e')
+  faceRect(ctx, LW, u0 + 2, u0 + 22, v0 + 2, v0 + 30, '#8a6418')
+  RETRATO.forEach((row, j) => {
+    row.forEach((ch, i) => {
+      faceRect(ctx, LW, u0 + 2 + i, u0 + 3 + i, v0 + 29 - j, v0 + 30 - j, RETRATO_PAL[ch])
+    })
+  })
+  faceRect(ctx, LW, u0 + 7, u0 + 17, v0 - 5, v0 - 1, '#8a6418')
+  faceRect(ctx, LW, u0 + 8, u0 + 16, v0 - 4, v0 - 2, '#d9ab3e')
+  faceRect(ctx, LW, u0 + 9, u0 + 15, v0 - 3, v0 - 2, '#8a6418')
+}
+
 function rug(ctx) {
   quad(ctx, 1.4, 4.4, 6.6, 8.8, 0, '#a8402f')
   quad(ctx, 1.6, 4.6, 6.4, 8.6, 0, '#c9583f')
@@ -202,6 +278,7 @@ export const sala = {
   bounds: { x0: -152, y0: -92, x1: 152, y1: 152 },
   objects: [
     { id: 'pizarra', nombre: 'Pizarra', desc: 'Aquí están mis cursos de este año.', wall: { f: RW, u0: 22, u1: 90, v0: 29, v1: 64 }, draw: chalk, use: [{ x: 2, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }, { x: 1, y: 1 }], ficha: 'ramos', item: 'tiza' },
+    { id: 'allende', nombre: 'Retrato de Salvador Allende', desc: 'Presidente de Chile entre 1970 y 1973.', wall: { f: LW, u0: 4, u1: 28, v0: 31, v1: 68 }, draw: retrato, use: [{ x: 0, y: 7 }, { x: 1, y: 7 }] },
     { id: 'mapa', nombre: 'Mapa de Chile', desc: 'De Visviri a Puerto Williams, más de 4.000 km.', wall: { f: RW, u0: 3, u1: 19, v0: 18, v1: 72 }, draw: mapa },
     { id: 'reloj', nombre: 'Reloj', desc: 'Marca la hora real. Haz clic para ver mi horario de atención.', wall: { f: RW, u0: 98, u1: 114, v0: 58, v1: 74 }, draw: reloj, use: [{ x: 6, y: 1 }, { x: 5, y: 1 }], ficha: 'horario', item: 'reloj' },
     { id: 'diario', nombre: 'Diario mural', desc: 'Avisos, pruebas y salidas a terreno.', wall: { f: LW, u0: uy(5.4), u1: uy(3.6), v0: 30, v1: 58 }, draw: diario, use: [{ x: 0, y: 4 }, { x: 0, y: 5 }, { x: 0, y: 3 }, { x: 1, y: 4 }], ficha: 'avisos', item: 'aviso' },
