@@ -1,5 +1,5 @@
 export const profe = {
-  apodo: 'Profe Danyto',
+  apodo: 'Profe Danytto',
   nombre: 'Daniel',
   ramo: 'Historia, Geografía y Ciencias Sociales',
   colegio: 'Colegio Los Copihues',
@@ -10,7 +10,7 @@ export const profe = {
 export const fichas = {
   sobre: {
     titulo: 'Sobre mí',
-    intro: 'Hola, me llamo Daniel, pero en el colegio todos me dicen Profe Danyto.',
+    intro: 'Hola, me llamo Daniel, pero en el colegio todos me dicen Profe Danytto.',
     parrafos: [
       'Hago clases de Historia, Geografía y Ciencias Sociales desde 2014. Me gusta que mis alumnos entiendan el presente mirando el pasado, con mapas, debates y salidas a terreno.',
       'Fuera de la sala juego fútbol los sábados, colecciono mapas antiguos de Chile y nunca digo que no a una sopaipilla con pebre.',
@@ -59,11 +59,11 @@ export const fichas = {
     titulo: 'Contacto',
     intro: 'Escríbeme y te respondo dentro de dos días hábiles.',
     filas: [
-      { a: 'Correo', b: 'profe.danyto@colegiocopihues.cl' },
+      { a: 'Correo', b: 'profe.danytto@colegiocopihues.cl' },
       { a: 'Classroom', b: 'Código de clase: hist7ab' },
       { a: 'Secretaría', b: '+56 2 2345 6789' },
     ],
-    correo: 'profe.danyto@colegiocopihues.cl',
+    correo: 'profe.danytto@colegiocopihues.cl',
   },
   logros: {
     titulo: 'Vitrina de logros',
