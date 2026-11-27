@@ -64,7 +64,7 @@ function background(ctx, W, H, t, cam) {
 function floor(x, y) {
   if (x < 7 && y < 4) return null
   if (x === 3 && y === 4) return '#b5523b'
-  const stone = (x <= 10 && y >= 4 && y <= 11) || (y === 4 && x < 8)
+  const stone = x <= 9 && y >= 4 && y <= 9
   const odd = (x + y) & 1
   if (stone) return odd ? '#d6ceb8' : '#cbc2aa'
   return odd ? '#7cc04f' : '#72b647'
@@ -73,16 +73,16 @@ function floor(x, y) {
 export const plaza = {
   id: 'plaza',
   nombre: 'Plaza del colegio',
-  w: 14,
-  h: 14,
+  w: 12,
+  h: 12,
   thickness: 8,
   side: ['#8a5a33', '#6b4425'],
   floor,
   background,
-  spawn: { x: 10, y: 12, dx: -1, dy: -1 },
+  spawn: { x: 8, y: 10, dx: -1, dy: -1 },
   returnSpawn: { x: 3, y: 5, dx: 0, dy: 1 },
   doors: [{ x: 3, y: 4, to: 'sala' }],
-  bounds: { x0: -232, y0: -116, x1: 232, y1: 236 },
+  bounds: { x0: -200, y0: -112, x1: 200, y1: 204 },
   objects: [
     {
       id: 'colegio',
@@ -98,30 +98,30 @@ export const plaza = {
     },
     { id: 'bandera', nombre: 'Bandera de Chile', desc: 'Flamea todo el año en la plaza del colegio.', foot: { x0: 9, y0: 1, x1: 10, y1: 2 }, h: 76, draw: (ctx, t) => flag(ctx, 9, 1, t) },
     { id: 'copihues', nombre: 'Copihues', desc: 'La flor nacional de Chile, cuidada por el club de jardinería.', foot: { x0: 8, y0: 0, x1: 12, y1: 1 }, h: 14, draw: (ctx, t) => flowerBed(ctx, 8, 0, 12, 1, t) },
-    { id: 'peumo1', nombre: 'Peumo', desc: 'Árbol nativo de la zona central de Chile.', foot: { x0: 13, y0: 2, x1: 14, y1: 3 }, h: 46, draw: (ctx, t) => tree(ctx, 13, 2, t) },
+    { id: 'peumo1', nombre: 'Peumo', desc: 'Árbol nativo de la zona central de Chile.', foot: { x0: 11, y0: 3, x1: 12, y1: 4 }, h: 46, draw: (ctx, t) => tree(ctx, 11, 3, t) },
     { id: 'quillay', nombre: 'Quillay', desc: 'Árbol nativo. Su corteza se usaba como jabón.', foot: { x0: 0, y0: 7, x1: 1, y1: 8 }, h: 46, draw: (ctx, t) => tree(ctx, 0, 7, t, '#4a9a3c') },
-    { id: 'peumo2', nombre: 'Peumo', desc: 'Árbol nativo de la zona central de Chile.', foot: { x0: 0, y0: 12, x1: 1, y1: 13 }, h: 46, draw: (ctx, t) => tree(ctx, 0, 12, t, '#3a8a40') },
-    { id: 'litre', nombre: 'Litre', desc: 'Mejor no tocarlo, da alergia.', foot: { x0: 13, y0: 12, x1: 14, y1: 13 }, h: 46, draw: (ctx, t) => tree(ctx, 13, 12, t, '#5a9a34') },
+    { id: 'peumo2', nombre: 'Peumo', desc: 'Árbol nativo de la zona central de Chile.', foot: { x0: 0, y0: 11, x1: 1, y1: 12 }, h: 46, draw: (ctx, t) => tree(ctx, 0, 11, t, '#3a8a40') },
+    { id: 'litre', nombre: 'Litre', desc: 'Mejor no tocarlo, da alergia.', foot: { x0: 11, y0: 11, x1: 12, y1: 12 }, h: 46, draw: (ctx, t) => tree(ctx, 11, 11, t, '#5a9a34') },
     { id: 'farol1', nombre: 'Farol', desc: 'Se enciende cuando oscurece.', foot: { x0: 1, y0: 6, x1: 2, y1: 7 }, h: 54, draw: (ctx, t) => lamp(ctx, 1, 6, t) },
     { id: 'farol2', nombre: 'Farol', desc: 'Se enciende cuando oscurece.', foot: { x0: 9, y0: 5, x1: 10, y1: 6 }, h: 54, draw: (ctx, t) => lamp(ctx, 9, 5, t) },
-    { id: 'pileta', nombre: 'Pileta', desc: 'Dicen que si tiras una moneda te va bien en la prueba.', foot: { x0: 6, y0: 8, x1: 8, y1: 10 }, h: 26, draw: (ctx, t) => fountain(ctx, 6, 8, 8, 10, t) },
+    { id: 'pileta', nombre: 'Pileta', desc: 'Dicen que si tiras una moneda te va bien en la prueba.', foot: { x0: 5, y0: 7, x1: 7, y1: 9 }, h: 26, draw: (ctx, t) => fountain(ctx, 5, 7, 7, 9, t) },
     {
       id: 'banca1',
       nombre: 'Banca',
       desc: 'Haz clic para sentarte.',
-      foot: { x0: 3, y0: 12, x1: 5, y1: 13 },
+      foot: { x0: 2, y0: 10, x1: 4, y1: 11 },
       h: 8,
-      seats: [{ x: 3, y: 12, dx: 0, dy: -1, z: 8 }, { x: 4, y: 12, dx: 0, dy: -1, z: 8 }],
-      draw: (ctx) => bench(ctx, 3, 12, 5, 13, true),
+      seats: [{ x: 2, y: 10, dx: 0, dy: -1, z: 8 }, { x: 3, y: 10, dx: 0, dy: -1, z: 8 }],
+      draw: (ctx) => bench(ctx, 2, 10, 4, 11, true),
     },
     {
       id: 'banca2',
       nombre: 'Banca',
       desc: 'Haz clic para sentarte.',
-      foot: { x0: 11, y0: 7, x1: 12, y1: 9 },
+      foot: { x0: 10, y0: 6, x1: 11, y1: 8 },
       h: 8,
-      seats: [{ x: 11, y: 7, dx: -1, dy: 0, z: 8 }, { x: 11, y: 8, dx: -1, dy: 0, z: 8 }],
-      draw: (ctx) => bench(ctx, 11, 7, 12, 9, false),
+      seats: [{ x: 10, y: 6, dx: -1, dy: 0, z: 8 }, { x: 10, y: 7, dx: -1, dy: 0, z: 8 }],
+      draw: (ctx) => bench(ctx, 10, 6, 11, 8, false),
     },
   ],
   npcs: [
@@ -130,7 +130,7 @@ export const plaza = {
       nombre: 'Coni',
       lema: 'Presidenta del centro de alumnos',
       look: { skin: '#f6d2b0', hair: '#5a3a22', style: 'largo', shirt: '#f2b632', pants: '#2d3a5c', shoes: '#2a2a2a' },
-      x: 5, y: 7, zona: { x0: 2, y0: 5, x1: 10, y1: 11 },
+      x: 4, y: 6, zona: { x0: 1, y0: 5, x1: 9, y1: 9 },
       frases: ['¿Ya entraste a la sala del profe?', 'En la vitrina hay una medalla del 2019.', 'El reloj de la sala dice cuándo atiende el profe.'],
     },
     {
@@ -138,7 +138,7 @@ export const plaza = {
       nombre: 'Benja',
       lema: 'Arquero del equipo del colegio',
       look: { skin: '#c98d62', hair: '#2b1d14', style: 'punk', shirt: '#3f9b4a', pants: '#3b3b3b', shoes: '#f4f4f4' },
-      x: 10, y: 9, zona: { x0: 8, y0: 5, x1: 13, y1: 13 },
+      x: 9, y: 8, zona: { x0: 7, y0: 4, x1: 11, y1: 11 },
       frases: ['¡Qué bacán la salida al museo!', 'Haz clic en una banca para sentarte.', 'El diario mural tiene todas las fechas.'],
     },
     {
@@ -146,7 +146,7 @@ export const plaza = {
       nombre: 'Martina',
       lema: 'Club de geografía Explora Chile',
       look: { skin: '#e8b48c', hair: '#a8692e', style: 'rulos', shirt: '#7a4fc4', pants: '#2d3a5c', shoes: '#2a2a2a' },
-      x: 4, y: 10, zona: { x0: 1, y0: 8, x1: 6, y1: 13 },
+      x: 4, y: 9, zona: { x0: 1, y0: 8, x1: 6, y1: 11 },
       frases: ['La puerta roja es la entrada.', 'Recoge objetos y guárdalos en tu mano.', '¿Sabías que el profe colecciona mapas?'],
     },
   ],
