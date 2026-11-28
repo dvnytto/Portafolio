@@ -93,15 +93,29 @@ function chalk(ctx) {
   faceRect(ctx, RW, 47, 50, 31, 32, '#f7e28a')
 }
 
-function mapa(ctx) {
+const AFICHE_PAL = { p: '#ffffff', t: '#d52b1e', T: '#ff8a7a', c: '#2a62c9', C: '#7fb2f0', s: '#3f9b4a', S: '#8fd18a' }
+
+const AFICHE_PI = ['#######', '.#...#.', '.#...#.', '.#...#.', '.#...#.', '.#....#']
+
+const AFICHE_TRI = Array.from({ length: 10 }, (_, j) => 't'.repeat(j + 1).padEnd(10, '.').split('').map((ch, i) => (j > 0 && j < 9 && i > 0 && i < j ? 'T' : ch)).join(''))
+
+const AFICHE_CIRC = Array.from({ length: 9 }, (_, j) =>
+  Array.from({ length: 9 }, (_, i) => {
+    const d = Math.hypot(i - 4, j - 4)
+    return d <= 4.4 ? (d > 3.2 ? 'c' : 'C') : '.'
+  }).join(''),
+)
+
+const AFICHE_CUAD = Array.from({ length: 8 }, (_, j) => (j === 0 || j === 7 ? 'ssssssss' : 'sSSSSSSs'))
+
+function afiche(ctx) {
   faceRect(ctx, RW, 3, 19, 18, 72, '#5e3f22')
-  faceRect(ctx, RW, 4, 18, 19, 71, '#9fd0ea')
-  for (let v = 22; v < 68; v++) {
-    const off = Math.round(Math.sin(v * 0.35) * 1.2 + (v < 30 ? (30 - v) * 0.25 : 0))
-    const col = v > 56 ? '#c49a5a' : v > 34 ? '#6f9a45' : '#5c8a7a'
-    faceRect(ctx, RW, 10 + off, 13 + off, v, v + 1, col)
-  }
-  faceRect(ctx, RW, 11, 12, 46, 47, '#d52b1e')
+  faceRect(ctx, RW, 4, 18, 19, 71, '#fbf3dc')
+  faceRect(ctx, RW, 4, 18, 61, 71, '#2a62c9')
+  paintGrid(ctx, RW, 8, 69, AFICHE_PI, { '#': AFICHE_PAL.p })
+  paintGrid(ctx, RW, 6, 58, AFICHE_TRI, AFICHE_PAL)
+  paintGrid(ctx, RW, 7, 46, AFICHE_CIRC, AFICHE_PAL)
+  paintGrid(ctx, RW, 7, 33, AFICHE_CUAD, AFICHE_PAL)
 }
 
 function reloj(ctx) {
@@ -318,7 +332,7 @@ export const sala = {
   objects: [
     { id: 'pizarra', nombre: 'Pizarra', desc: 'Aquí están mis cursos de este año.', wall: { f: RW, u0: 22, u1: 90, v0: 29, v1: 64 }, draw: chalk, use: [{ x: 2, y: 1 }, { x: 4, y: 1 }, { x: 5, y: 1 }, { x: 1, y: 1 }], ficha: 'ramos', item: 'tiza' },
     { id: 'allende', nombre: 'Retrato de Salvador Allende', desc: 'Presidente de Chile entre 1970 y 1973.', wall: { f: LW, u0: 4, u1: 28, v0: 31, v1: 68 }, draw: retrato, use: [{ x: 0, y: 7 }, { x: 1, y: 7 }] },
-    { id: 'mapa', nombre: 'Mapa de Chile', desc: 'De Visviri a Puerto Williams, más de 4.000 km.', wall: { f: RW, u0: 3, u1: 19, v0: 18, v1: 72 }, draw: mapa },
+    { id: 'afiche', nombre: 'Afiche de geometría', desc: 'Pi, triángulo, círculo y cuadrado. Las figuras de este semestre.', wall: { f: RW, u0: 3, u1: 19, v0: 18, v1: 72 }, draw: afiche },
     { id: 'reloj', nombre: 'Reloj', desc: 'Marca la hora real. Haz clic para ver mi horario de atención.', wall: { f: RW, u0: 98, u1: 114, v0: 58, v1: 74 }, draw: reloj, use: [{ x: 6, y: 1 }, { x: 5, y: 1 }], ficha: 'horario', item: 'reloj' },
     { id: 'diario', nombre: 'Diario mural', desc: 'Avisos, pruebas y fechas importantes.', wall: { f: LW, u0: uy(5.4), u1: uy(3.6), v0: 30, v1: 58 }, draw: diario, use: [{ x: 0, y: 4 }, { x: 0, y: 5 }, { x: 0, y: 3 }, { x: 1, y: 4 }], ficha: 'avisos', item: 'aviso' },
     { id: 'escritorio', nombre: 'Escritorio del profe', desc: 'Con su taza de café de siempre.', foot: { x0: 2.05, y0: 2.1, x1: 4.95, y1: 2.95 }, h: 26, draw: escritorio, use: [{ x: 3, y: 3 }, { x: 2, y: 3 }, { x: 4, y: 3 }], ficha: 'sobre', item: 'taza' },
