@@ -139,15 +139,15 @@ export const plaza = {
       lema: 'Arquero del equipo del colegio',
       look: { skin: '#c98d62', hair: '#2b1d14', style: 'punk', shirt: '#3f9b4a', pants: '#3b3b3b', shoes: '#f4f4f4' },
       x: 9, y: 8, zona: { x0: 7, y0: 4, x1: 11, y1: 11 },
-      frases: ['¡Qué bacán la salida al museo!', 'Haz clic en una banca para sentarte.', 'El diario mural tiene todas las fechas.'],
+      frases: ['¡Qué bacán la feria de matemática!', 'Haz clic en una banca para sentarte.', 'El diario mural tiene todas las fechas.'],
     },
     {
       id: 'martina',
       nombre: 'Martina',
-      lema: 'Club de geografía Explora Chile',
+      lema: 'Club de matemática Pitágoras',
       look: { skin: '#e8b48c', hair: '#a8692e', style: 'rulos', shirt: '#7a4fc4', pants: '#2d3a5c', shoes: '#2a2a2a' },
       x: 4, y: 9, zona: { x0: 1, y0: 8, x1: 6, y1: 11 },
-      frases: ['La puerta roja es la entrada.', 'Recoge objetos y guárdalos en tu mano.', '¿Sabías que el profe colecciona mapas?'],
+      frases: ['La puerta roja es la entrada.', 'Recoge objetos y guárdalos en tu mano.', '¿Sabías que el profe arma el cubo Rubik en un minuto?'],
     },
   ],
 }
