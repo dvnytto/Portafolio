@@ -41,14 +41,53 @@ function walls(ctx, t) {
   windowOn(ctx, LW, uy(2.7), uy(1.3), 52, 74, '#8cc8f0', '#f4f4f4')
 }
 
+function paintGrid(ctx, f, u0, vTop, rows, pal) {
+  rows.forEach((row, j) => {
+    for (let i = 0; i < row.length; i++) {
+      const c = pal[row[i]]
+      if (c) faceRect(ctx, f, u0 + i, u0 + i + 1, vTop - j - 1, vTop - j, c)
+    }
+  })
+}
+
+const FONT = {
+  1: ['.#.', '##.', '.#.', '.#.', '###'],
+  2: ['##.', '..#', '.#.', '#..', '###'],
+  3: ['##.', '..#', '.#.', '..#', '##.'],
+  4: ['#.#', '#.#', '###', '..#', '..#'],
+  7: ['###', '..#', '.#.', '.#.', '.#.'],
+  x: ['...', '#.#', '.#.', '#.#', '...'],
+  '+': ['...', '.#.', '###', '.#.', '...'],
+  '=': ['...', '###', '...', '###', '...'],
+  ',': ['.', '.', '.', '#', '#'],
+  'π': ['#####', '.#.#.', '.#.#.', '.#.#.', '.#..#'],
+}
+
+function escribir(ctx, f, u, vTop, txt, color) {
+  for (const ch of txt) {
+    const g = FONT[ch]
+    paintGrid(ctx, f, u, vTop, g, { '#': color })
+    u += g[0].length + 1
+  }
+}
+
 function chalk(ctx) {
   faceRect(ctx, RW, 22, 90, 30, 64, '#8a5a33')
   faceRect(ctx, RW, 24, 88, 32, 62, '#2f5d4a')
-  const lines = [[28, 52, 58], [28, 70, 52], [32, 60, 46], [28, 46, 40]]
-  for (const [a, b, v] of lines) faceRect(ctx, RW, a, b, v, v + 1, '#e9efe9')
-  faceRect(ctx, RW, 66, 84, 40, 41, '#f7e28a')
-  faceRect(ctx, RW, 70, 80, 44, 56, '#466f5c')
-  faceRect(ctx, RW, 72, 74, 46, 54, '#e9efe9')
+  escribir(ctx, RW, 28, 59, '2x+1=7', '#e9efe9')
+  escribir(ctx, RW, 28, 51, 'x=3', '#f7e28a')
+  escribir(ctx, RW, 28, 43, 'π=3,14', '#e9efe9')
+  faceRect(ctx, RW, 60, 86, 37, 38, '#e9efe9')
+  faceRect(ctx, RW, 66, 67, 34, 60, '#e9efe9')
+  let prev = null
+  for (let u = 64; u < 87; u++) {
+    const xx = (u - 75) / 3
+    const v = Math.min(59, 40 + Math.round(xx * xx * 1.4))
+    const a = prev === null ? v : Math.min(prev, v)
+    const b = prev === null ? v : Math.max(prev, v)
+    faceRect(ctx, RW, u, u + 1, a, b + 1, '#ff9eb8')
+    prev = v
+  }
   faceRect(ctx, RW, 22, 90, 29, 31, '#6b4425')
   faceRect(ctx, RW, 40, 44, 31, 32, '#ffffff')
   faceRect(ctx, RW, 47, 50, 31, 32, '#f7e28a')
